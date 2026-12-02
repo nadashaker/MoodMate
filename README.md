@@ -12,7 +12,7 @@ This version is a complete rebuild: a new deep-learning pipeline, a webcam adapt
 
 ### 1. Ensemble of VGG16, ResNet50 and Regularised Xception
 - **Three ImageNet-pretrained CNNs fine-tuned on FER-2013** for 7 emotions: Angry, Disgust, Fear, Happy, Sad, Surprise, Neutral.
-- **A training pipeline built for a 6 GB laptop GPU:**
+- **A training pipeline :**
   - The whole dataset is kept on the GPU, with batched GPU augmentation: affine transforms, brightness/contrast jitter and random erasing.
   - bf16 mixed precision and channels-last memory layout.
   - AdamW with warm-up and cosine decay, label smoothing, and dropout regularisation.
@@ -43,13 +43,13 @@ This version is a complete rebuild: a new deep-learning pipeline, a webcam adapt
 
   | Emotion | What MoodMate does |
   |---|---|
-  | Neutral | 📚 Learning time: science, animals, experiments (the normal feed) |
-  | Sad | 🌈 Cheer-up videos |
-  | Angry | 🧘 Calm-down videos plus a breathe-with-me animation |
-  | Fear | 🦁 Brave and relaxation videos plus the breathing animation |
-  | Disgust | ✨ A fresh start with something fun |
-  | Happy | 🎨 Creative time: drawing lessons |
-  | Surprise | 🔭 Explore time: amazing facts and creatures |
+  | Neutral |  Learning time: science, animals, experiments (the normal feed) |
+  | Sad |  Cheer-up videos |
+  | Angry |  Calm-down videos plus a breathe-with-me animation |
+  | Fear |  Brave and relaxation videos plus the breathing animation |
+  | Disgust |  A fresh start with something fun |
+  | Happy |  Creative time: drawing lessons |
+  | Surprise |  Explore time: amazing facts and creatures |
 
 - **Child-safe content:**
   - Videos come only from verified official children's channels (SciShow Kids, Nat Geo Kids, Sesame Street, Cosmic Kids Yoga, PBS Kids, Art for Kids Hub, Super Simple Songs).
