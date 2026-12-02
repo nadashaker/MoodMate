@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ child.name }} · MoodMate{% endblock %}
+{% block body_class %}dash-page{% endblock %}
+{% block body %}
+<header class="dash-head">
+  <div class="brand"><a href="{{ url_for('parent_home') }}" class="back">←</a> <span class="logo">◕‿◕</span> MoodMate <span class="tag">Parent</span></div>
+  <div class="head-right">
+    <span class="muted small">{{ parent.name }}</span>
+    <a class="ghost" href="{{ url_for('logout') }}">Log out</a>
+  </div>
+</header>
+
+<main class="dash">
+  <div class="kid-top big">
+    <span class="avatar">{{ child.avatar }}</span>
+    <div><h1>{{ child.name }}</h1><p class="muted">How {{ child.name }} felt while watching, session by session.</p></div>
+  </div>
+  <ul class="legend" id="legend"></ul>
+  <div id="sessions"><p class="muted">Loading…</p></div>
+</main>
+<script src="{{ url_for('static', filename='parent.js') }}"></script>
+<script>Dashboard.child({{ child.id }});</script>
+{% endblock %}

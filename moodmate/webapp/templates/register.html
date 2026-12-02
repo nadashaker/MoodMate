@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Create account · MoodMate{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block body %}
+<div class="auth">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="logo">◕‿◕</span> MoodMate</div>
+    <h1>Create a parent account</h1>
+    <p class="muted">Your account stays on this computer. You'll add your children next.</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post">
+      <label>Your name <input name="name" required autofocus autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="username"></label>
+      <label>Password <small>(at least 8 characters)</small>
+        <input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+      <button class="primary wide">Create account</button>
+    </form>
+    <p class="muted small">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

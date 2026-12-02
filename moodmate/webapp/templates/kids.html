@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Who's watching? · MoodMate{% endblock %}
+{% block body_class %}auth-page kids-page{% endblock %}
+{% block body %}
+<div class="auth">
+  <div class="kids-card">
+    <h1>Who's watching?</h1>
+    {% if not children %}
+      <p class="muted">No kids yet. A parent needs to add you first.</p>
+    {% endif %}
+    <div class="avatars">
+      {% for c in children %}
+      <button class="avatar-btn" data-id="{{ c.id }}" data-name="{{ c.name }}" data-avatar="{{ c.avatar }}">
+        <span class="avatar">{{ c.avatar }}</span><span>{{ c.name }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <a class="muted small parent-link" href="{{ url_for('login') }}">Parent? Log in here</a>
+  </div>
+
+  <form class="pin-card" id="pin-card" method="post" hidden>
+    <span class="avatar big" id="pin-avatar"></span>
+    <h2>Hi <span id="pin-name"></span>! Type your secret code</h2>
+    {% if error %}<p class="error" id="pin-error" data-for="{{ error }}">Oops, that's not the right code. Try again!</p>{% endif %}
+    <div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i></div>
+    <input type="hidden" name="pin" id="pin">
+    <div class="pin-pad">
+      {% for n in [1, 2, 3, 4, 5, 6, 7, 8, 9] %}<button type="button" data-n="{{ n }}">{{ n }}</button>{% endfor %}
+      <button type="button" id="pin-back" aria-label="Back">←</button>
+      <button type="button" data-n="0">0</button>
+      <button type="button" id="pin-cancel" aria-label="Cancel">✕</button>
+    </div>
+  </form>
+</div>
+<script>
+  const card = document.getElementById("pin-card"), pin = document.getElementById("pin");
+  const dots = [...document.querySelectorAll("#pin-dots i")];
+  function open(btn) {
+    card.action = "/kids/" + btn.dataset.id;
+    document.getElementById("pin-name").textContent = btn.dataset.name;
+    document.getElementById("pin-avatar").textContent = btn.dataset.avatar;
+    pin.value = ""; draw(); card.hidden = false;
+  }
+  function draw() { dots.forEach((d, i) => d.classList.toggle("on", i < pin.value.length)); }
+  document.querySelectorAll(".avatar-btn").forEach((b) => b.addEventListener("click", () => open(b)));
+  document.querySelectorAll(".pin-pad [data-n]").forEach((b) => b.addEventListener("click", () => {
+    if (pin.value.length >= 4) return;
+    pin.value += b.dataset.n; draw();
+    if (pin.value.length === 4) setTimeout(() => card.submit(), 150);
+  }));
+  document.getElementById("pin-back").onclick = () => { pin.value = pin.value.slice(0, -1); draw(); };
+  document.getElementById("pin-cancel").onclick = () => { card.hidden = true; };
+  const err = document.getElementById("pin-error");  // wrong PIN: reopen the same child's pad
+  if (err) { const b = document.querySelector(`.avatar-btn[data-id="${err.dataset.for}"]`); if (b) open(b); }
+</script>
+{% endblock %}

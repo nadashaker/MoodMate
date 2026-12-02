@@ -1,0 +1,132 @@
+/* Login, kids picker and parent dashboard (style.css holds the shared tokens and the feed). */
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.error { background: #fde8e8; color: #9b1c1c; border-radius: 10px; padding: 8px 12px; }
+.danger { color: #c0392b; }
+a.ghost, a.primary { text-decoration: none; display: inline-block; border-radius: 12px; }
+.avatar { font-size: 44px; line-height: 1; }
+.avatar.big { font-size: 72px; }
+
+/* auth */
+.auth-page { background: linear-gradient(135deg, #7f7fe8, #5bb5d6); min-height: 100vh; }
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.auth-card, .kids-card, .pin-card {
+  background: var(--card); border-radius: 24px; padding: 30px 28px; width: min(420px, 100%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+}
+.auth-brand { font-weight: 800; font-size: 18px; margin-bottom: 8px; }
+.auth h1 { margin: 0 0 4px; font-size: 26px; }
+.auth form { display: grid; gap: 12px; margin: 16px 0; }
+.auth label, .add-child label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+input {
+  font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text);
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.wide { width: 100%; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.kid-link { display: block; text-align: center; font-weight: 700; font-size: 18px; text-decoration: none; }
+
+/* kids picker + PIN pad */
+.kids-card { width: min(720px, 100%); text-align: center; }
+.kids-card h1 { font-size: 34px; margin: 0 0 18px; }
+.avatars { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-bottom: 18px; }
+.avatar-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: 130px; padding: 18px 8px;
+  background: var(--bg); border: 3px solid transparent; border-radius: 22px; font-weight: 700; font-size: 18px; color: var(--text);
+  transition: transform .12s, border-color .12s;
+}
+.avatar-btn:hover { transform: translateY(-3px); border-color: var(--accent); }
+.avatar-btn .avatar { font-size: 64px; }
+.parent-link { display: inline-block; margin-top: 6px; }
+.pin-card {
+  position: fixed; inset: 0; margin: auto; height: fit-content; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 5;
+}
+.pin-card h2 { margin: 0; font-size: 22px; }
+.pin-dots { display: flex; gap: 14px; margin: 6px 0; }
+.pin-dots i { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--accent); }
+.pin-dots i.on { background: var(--accent); }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 10px; }
+.pin-pad button {
+  height: 64px; font-size: 26px; font-weight: 700; border: 0; border-radius: 18px; background: var(--bg); color: var(--text);
+}
+.pin-pad button:active { background: var(--accent); color: var(--accent-text); }
+
+/* parent dashboard */
+.dash-page { background: var(--bg); }
+.dash-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px;
+  border-bottom: 1px solid var(--line); background: var(--card);
+}
+.dash-head .head-right { display: flex; align-items: center; gap: 12px; }
+.tag { font-size: 12px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+.back { text-decoration: none; margin-right: 6px; }
+main.dash { max-width: 1060px; padding: 24px 20px 60px; }
+.dash h1 { margin: 0; }
+.kid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 18px 0 30px; }
+.kid-card, .add-child, .session {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
+}
+.kid-card.live, .session.live { border: 2px solid #2fa36b; }
+.kid-top { display: flex; align-items: center; gap: 12px; }
+.kid-top h2 { margin: 0; font-size: 20px; }
+.kid-top.big .avatar { font-size: 60px; }
+.status { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #2fa36b; display: inline-block; animation: blink 1.4s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.now { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.now-feel { font-size: 16px; border-left: 5px solid var(--c); padding-left: 8px; }
+.now-video { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.kid-card h3, .session h3 { font-size: 13px; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+.moodbar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--line); }
+.moodbar span { display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.moodbar .empty { color: var(--muted); font-weight: 400; width: 100%; }
+.moodbar.slim { height: 16px; }
+.kid-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.kid-actions form { margin: 0; }
+.add-child form { display: grid; gap: 12px; max-width: 460px; }
+.add-child h2 { margin-top: 0; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.avatar-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.avatar-pick label { cursor: pointer; }
+.avatar-pick input { position: absolute; opacity: 0; }
+.avatar-pick span { display: grid; place-items: center; width: 48px; height: 48px; font-size: 28px; border-radius: 12px; border: 2px solid var(--line); }
+.avatar-pick input:checked + span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.avatar-pick input:focus-visible + span { outline: 2px solid var(--accent); }
+
+/* child history */
+#sessions { display: grid; gap: 18px; margin-top: 12px; }
+.session-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.session-head h2 { margin: 0; font-size: 18px; }
+.session-head p { margin: 2px 0 0; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #2fa36b; }
+.timeline { width: 100%; height: 36px; display: block; border-radius: 6px; background: var(--line); color: var(--text); }
+.axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+table.videos { width: 100%; border-collapse: collapse; }
+table.videos td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+table.videos img { width: 96px; border-radius: 8px; display: block; }
+.v-title { font-weight: 600; font-size: 14px; }
+.v-bar { width: 32%; }
+.pops { margin: 0; padding-left: 18px; font-size: 14px; }
+.legend { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+
+@media (max-width: 640px) {
+  .v-bar { display: none; }
+  table.videos img { width: 72px; }
+  .pin-pad { grid-template-columns: repeat(3, 64px); }
+}
+
+/* child's name in the feed header */
+.me { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 22px; }
+.me span { font-size: 15px; }
+@media (max-width: 640px) { .me span { display: none; } }
+
+/* the PIN pad is a <form> inside .auth: keep it centred over a dimmed page */
+.auth form.pin-card {
+  margin: auto; display: flex; gap: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .25), 0 0 0 100vmax rgba(20, 22, 40, .45);
+}

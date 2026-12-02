@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}MoodMate · {{ child.name }}{% endblock %}
+{% block body %}
+  <header>
+    <div class="brand"><span class="logo">◕‿◕</span> MoodMate</div>
+    <div class="mode" id="mode"><span id="mode-icon">📚</span> <span id="mode-text">Learning time</span></div>
+    <div class="head-right">
+      <div class="cam" id="cam" role="button" tabindex="0" title="MoodMate is looking at how you feel">
+        <video id="video" playsinline muted></video>
+        <span class="cam-badge" id="cam-badge">·</span>
+      </div>
+      <span class="me" title="{{ child.name }}">{{ child.avatar }} <span>{{ child.name }}</span></span>
+      <a class="ghost" href="{{ url_for('kid_exit') }}">Exit</a>
+    </div>
+  </header>
+
+  <!-- the pop-up that appears when MoodMate notices a feeling -->
+  <div class="toast" id="toast" hidden>
+    <span class="toast-icon" id="toast-icon"></span>
+    <div class="toast-body">
+      <strong id="toast-title"></strong>
+      <span id="toast-msg"></span>
+    </div>
+    <button class="primary small" id="toast-go">Show me</button>
+    <button class="close" id="toast-close" aria-label="Close">×</button>
+  </div>
+
+  <main>
+    <div class="feed" id="feed"></div>
+    <div class="sentinel" id="sentinel">Loading more videos…</div>
+  </main>
+
+  <!-- start screen -->
+  <div class="start" id="start-screen">
+    <div class="start-card">
+      <div class="start-emoji">{{ child.avatar }}</div>
+      <h1>Hi {{ child.name }}! Ready for some videos?</h1>
+      <p>MoodMate looks at your face to see how you feel and picks videos just for you.
+         The camera pictures stay on this computer and are never saved.</p>
+      <button class="primary big" id="start">Let's go!</button>
+      <button class="link" id="start-nocam">Start without the camera</button>
+    </div>
+  </div>
+
+  <template id="breathe-tpl">
+    <div class="breathe">
+      <div class="bubble"><span>Breathe in</span></div>
+      <p>Follow the bubble: breathe in as it grows, breathe out as it shrinks.</p>
+    </div>
+  </template>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

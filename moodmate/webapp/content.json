@@ -1,0 +1,89 @@
+{
+  "_help": "MoodMate's video library for children. Every source below was checked to be uploaded by the official channel named in 'by'. Sources are YouTube playlists (the app loads their videos from YouTube's public feed, refreshed daily) or single videos. To add one, copy a line and change the id (from ...list=<id> or ...watch?v=<id>). Some channels (e.g. Numberblocks) do not allow their videos to play inside other sites; the app skips such videos automatically and remembers them. Neutral = the normal feed (learning); other emotions pop up when the child shows them.",
+  "Neutral": {
+    "goal": "Learning time",
+    "icon": "📚",
+    "message": "Let's learn something new!",
+    "sources": [
+      {"playlist": "PLw2cuKNQvZ2fXJknglIaMsvVImhkcN8Ia", "by": "SciShow Kids", "name": "Exciting Experiments"},
+      {"playlist": "PLw2cuKNQvZ2eCjKUIUUSLiZ6AoTU6OQ78", "by": "SciShow Kids", "name": "Science on the Playground"},
+      {"playlist": "PLw2cuKNQvZ2egfF7QNfnVOUAHhwmxGxBc", "by": "SciShow Kids", "name": "Watch it Grow"},
+      {"playlist": "PLw2cuKNQvZ2eD-j3AO51aA68nypFkKmpl", "by": "SciShow Kids", "name": "Science in the Garden"},
+      {"playlist": "PLQlnTldJs0ZQNDwnQlIStNF9LwoSAM7aF", "by": "Nat Geo Kids", "name": "Amazing Animals"},
+      {"playlist": "PLQlnTldJs0ZQZCv0tm3Wv4WG5MtzMNlId", "by": "Nat Geo Kids", "name": "Arctic Animals"}
+    ]
+  },
+  "Sad": {
+    "goal": "Cheer-up time",
+    "icon": "🌈",
+    "message": "You look a bit sad. That's okay! Here are some videos to make you smile.",
+    "sources": [
+      {"video": "jrFY1q-RSHg", "by": "Sesame Street"},
+      {"playlist": "PLQlnTldJs0ZRw5J7gUewl3BelA0t0-nB4", "by": "Nat Geo Kids", "name": "Baby Animals"},
+      {"playlist": "PLdkj6XH8GYPQqYVM8iwbiGPNAYT1hrZSg", "by": "Super Simple Songs", "name": "Best Of"},
+      {"playlist": "PL9EDFE6DBAA908F19", "by": "Super Simple Songs", "name": "Super Simple Songs"},
+      {"playlist": "PLdkj6XH8GYPQz3X-f_4ohr8j9jJZo4RTA", "by": "Super Simple Songs", "name": "Compilations"}
+    ]
+  },
+  "Angry": {
+    "goal": "Calm-down time",
+    "icon": "🧘",
+    "message": "You look angry. That's a big feeling! Let's breathe slowly and calm our body together.",
+    "activity": "breathing",
+    "sources": [
+      {"video": "_mZbzDOpylA", "by": "Sesame Street"},
+      {"video": "QeVh3NVfa0k", "by": "Cosmic Kids Yoga"},
+      {"video": "w0VQIJVnoxU", "by": "PBS KIDS"},
+      {"video": "yZ9uOKcuY1g", "by": "Sesame Street"},
+      {"playlist": "PL8snGkhBF7nhwY-bD3Arzu7fY2guW61Hp", "by": "Cosmic Kids Yoga", "name": "Calm & Relaxing Yoga"},
+      {"playlist": "PL8TioFHubWFtopxb3Uckp-2Lr7fbo6ccs", "by": "Sesame Street", "name": "Emotions"}
+    ]
+  },
+  "Fear": {
+    "goal": "Brave time",
+    "icon": "🦁",
+    "message": "You look a little scared. You are safe. Let's breathe and be brave together.",
+    "activity": "breathing",
+    "sources": [
+      {"video": "9JI01thiHYI", "by": "Cosmic Kids Yoga"},
+      {"video": "vbtUv8PQYgk", "by": "Cosmic Kids Yoga"},
+      {"video": "EvcsffudAhQ", "by": "Cosmic Kids Yoga"},
+      {"video": "BzDDmtw8L74", "by": "Sesame Street"},
+      {"playlist": "PLU4dfQgcvNOhaayiUbP_QY2kX8DjtgIuJ", "by": "Kansas City PBS Kids", "name": "Daniel Tiger's Favorite Songs"},
+      {"playlist": "PL8snGkhBF7nivg3tZDwAbUVJDlzLnWaKj", "by": "Cosmic Kids Yoga", "name": "Guided Relaxations"}
+    ]
+  },
+  "Disgust": {
+    "goal": "Fresh start",
+    "icon": "✨",
+    "message": "Yuck? Let's shake it off! Here's something fun (and a little bit gross).",
+    "sources": [
+      {"playlist": "PLQlnTldJs0ZS5nM8nDQEXRtB98hFh1LEp", "by": "Nat Geo Kids", "name": "Animals That Smell"},
+      {"playlist": "PLw2cuKNQvZ2cVCz6FWKqXCyCouiDMfRNj", "by": "SciShow Kids", "name": "Messy Experiments"},
+      {"playlist": "PLdkj6XH8GYPQqYVM8iwbiGPNAYT1hrZSg", "by": "Super Simple Songs", "name": "Best Of"}
+    ]
+  },
+  "Happy": {
+    "goal": "Creative time",
+    "icon": "🎨",
+    "message": "You look happy! Let's use that good mood to make something!",
+    "sources": [
+      {"playlist": "PLnoO3k54vcBRjOmSaHleftBAxgjvTCu_G", "by": "Art for Kids Hub", "name": "How to Draw Characters"},
+      {"playlist": "PLnoO3k54vcBTVz3jFUEveItnVkkyMDO65", "by": "Art for Kids Hub", "name": "How to Draw Space"},
+      {"playlist": "PLnoO3k54vcBSY9u4GJL_9SF8m8dgRj5A5", "by": "Art for Kids Hub", "name": "How to Draw Australia"},
+      {"playlist": "PLnoO3k54vcBT77fXYC5MeMhOdY5Uz0tmr", "by": "Art for Kids Hub", "name": "Imagination Camp"},
+      {"playlist": "PLnoO3k54vcBTxCiWGrWN3N5Lf_aXojjpr", "by": "Art for Kids Hub", "name": "How to Draw Dogs"}
+    ]
+  },
+  "Surprise": {
+    "goal": "Explore time",
+    "icon": "🔭",
+    "message": "Wow, you look surprised! Let's discover more amazing things!",
+    "sources": [
+      {"playlist": "PLQlnTldJs0ZRRXOEErYGFsiq9LTMW6W11", "by": "Nat Geo Kids", "name": "Freaky Creatures"},
+      {"playlist": "PLQlnTldJs0ZTLL3_CbqRfzyBeXQOQrw2d", "by": "Nat Geo Kids", "name": "Ocean Animals"},
+      {"playlist": "PLQlnTldJs0ZTSbtGvoay_WgeNQ8c9K37k", "by": "Nat Geo Kids", "name": "Animals at the Beach"},
+      {"playlist": "PLw2cuKNQvZ2eM9O_aeZsw4OyawB5_6uBh", "by": "SciShow Kids", "name": "Compilations"}
+    ]
+  }
+}

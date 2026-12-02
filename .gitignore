@@ -1,0 +1,17 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+data/
+runs/*/best.pt
+runs/*/preds.npz
+_upstream/
+runs/*/personal.pt
+runs/crop_settings.json
+reports/webcam*
+runs/*/people.pt
+reports/people.md
+
+# results, logs and charts stay local
+reports/
+runs/

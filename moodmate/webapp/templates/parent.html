@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Parent dashboard · MoodMate{% endblock %}
+{% block body_class %}dash-page{% endblock %}
+{% block body %}
+<header class="dash-head">
+  <div class="brand"><span class="logo">◕‿◕</span> MoodMate <span class="tag">Parent</span></div>
+  <div class="head-right">
+    <span class="muted small">{{ parent.name }}</span>
+    <a class="ghost" href="{{ url_for('logout') }}">Log out</a>
+  </div>
+</header>
+
+<main class="dash">
+  <h1>Your children</h1>
+  <p class="muted">Live: who is watching right now and how they feel. Updates every few seconds.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <div class="kid-grid" id="kid-grid">
+    {% for c in children %}
+    <article class="kid-card" data-id="{{ c.id }}">
+      <div class="kid-top">
+        <span class="avatar">{{ c.avatar }}</span>
+        <div class="kid-who">
+          <h2>{{ c.name }}</h2>
+          <div class="status" data-status>Not watching</div>
+        </div>
+      </div>
+      <div class="now" data-now hidden></div>
+      <h3>Today</h3>
+      <div class="moodbar" data-today><span class="empty">No watching yet today</span></div>
+      <div class="kid-actions">
+        <a class="primary small" href="{{ url_for('child_page', cid=c.id) }}">See history</a>
+        <form method="post" action="{{ url_for('watch_as', cid=c.id) }}">
+          <button class="ghost">Start watching as {{ c.name }}</button>
+        </form>
+        <form method="post" action="{{ url_for('delete_child', cid=c.id) }}"
+              data-msg="Delete {{ c.name }} and all their history? This cannot be undone." onsubmit="return confirm(this.dataset.msg)">
+          <button class="link danger">Delete</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <section class="add-child">
+    <h2>{{ "Add a child" if children else "Add your first child" }}</h2>
+    <form method="post" action="{{ url_for('add_child') }}">
+      <label>Name <input name="name" required maxlength="30"></label>
+      <fieldset>
+        <legend>Picture</legend>
+        <div class="avatar-pick">
+          {% for a in avatars %}
+          <label><input type="radio" name="avatar" value="{{ a }}" {% if loop.first %}checked{% endif %}><span>{{ a }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <label>Secret code (4 digits) <input name="pin" required pattern="[0-9]{4}" inputmode="numeric" maxlength="4"></label>
+      <button class="primary">Add child</button>
+    </form>
+    <p class="muted small">Children log in on this computer at <a href="{{ url_for('kids') }}">/kids</a>: they tap their
+      picture and type their code. Starting a child's session logs you out here, so they can't open this page.</p>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='parent.js') }}"></script>
+<script>Dashboard.overview();</script>
+{% endblock %}

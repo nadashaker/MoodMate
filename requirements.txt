@@ -1,0 +1,10 @@
+# Install PyTorch with CUDA first (match your GPU driver, see pytorch.org):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+timm>=1.0
+opencv-python>=4.8
+pandas
+pyarrow
+scikit-learn
+matplotlib
+tqdm
+flask
