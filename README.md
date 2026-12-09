@@ -4,9 +4,10 @@ MoodMate reads a child's facial expression from the webcam in real time and adap
 When they look calm they get educational videos. When they look sad, angry or scared, it pops up videos that
 help them cheer up, calm down or feel brave. A parent dashboard shows how the child felt during each video.
 
-It continues **MoodMate**, my graduation project, which was built by a team and graded A+.
-The original prototype used a 6-class Keras model and a Haar cascade.
-This version is a complete rebuild: a new deep-learning pipeline, a webcam adaptation method, and a full web app.
+MoodMate was my graduation project, built by a team of five and graded A+. In the team, I compared CNN models
+for facial emotion recognition (ResNet50, VGG and a regularised Xception) and improved the web app.
+After graduation I continued developing the system: the deep-learning pipeline, the webcam adaptation and the
+web app described below.
 
 ## Screenshots
 
