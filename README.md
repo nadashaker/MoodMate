@@ -8,6 +8,31 @@ It continues **MoodMate**, my graduation project, which was built by a team and 
 The original prototype used a 6-class Keras model and a Haar cascade.
 This version is a complete rebuild: a new deep-learning pipeline, a webcam adaptation method, and a full web app.
 
+## Screenshots
+
+These were taken from the running app. The emotions come from the real model reading my own recorded webcam
+sessions, fed in as the camera.
+
+**Learning time.** The normal feed of educational videos. The camera bubble (top right) shows the face being read and the emotion it sees.
+
+![The learning feed with the camera bubble showing a neutral face](docs/screenshot_learning.png)
+
+**Cheer-up time.** Sadness held for 2 seconds brings up a pop-up, and a section of cheer-up videos is slotted into the feed.
+
+![A pop-up offering cheer-up videos after MoodMate detects sadness](docs/screenshot_cheer_up.png)
+
+**Calm-down time.** Anger brings calm-down videos and a breathing bubble to follow.
+
+![The calm-down section with the breathing bubble and a kids' yoga video](docs/screenshot_calm_down.png)
+
+**Parent dashboard, live.** Who is watching right now, how they feel, and today's mood split.
+
+![The parent dashboard showing the child watching now and feeling angry](docs/screenshot_parent_live.png)
+
+**Parent dashboard, history.** Each session's mood timeline, the mood during each video, and why MoodMate suggested what it did.
+
+![A session in the parent history: mood timeline, mood during the video watched, and the pop-ups](docs/screenshot_parent_history.png)
+
 ## Key work
 
 ### 1. Ensemble of VGG16, ResNet50 and Regularised Xception
@@ -43,13 +68,13 @@ This version is a complete rebuild: a new deep-learning pipeline, a webcam adapt
 
   | Emotion | What MoodMate does |
   |---|---|
-  | Neutral |  Learning time: science, animals, experiments (the normal feed) |
-  | Sad |  Cheer-up videos |
-  | Angry |  Calm-down videos plus a breathe-with-me animation |
-  | Fear |  Brave and relaxation videos plus the breathing animation |
-  | Disgust |  A fresh start with something fun |
-  | Happy |  Creative time: drawing lessons |
-  | Surprise |  Explore time: amazing facts and creatures |
+  | Neutral | Learning time: science, animals, experiments (the normal feed) |
+  | Sad | Cheer-up videos |
+  | Angry | Calm-down videos plus a breathe-with-me animation |
+  | Fear | Brave and relaxation videos plus the breathing animation |
+  | Disgust | A fresh start with something fun |
+  | Happy | Creative time: drawing lessons |
+  | Surprise | Explore time: amazing facts and creatures |
 
 - **Child-safe content:**
   - Videos come only from verified official children's channels (SciShow Kids, Nat Geo Kids, Sesame Street, Cosmic Kids Yoga, PBS Kids, Art for Kids Hub, Super Simple Songs).
